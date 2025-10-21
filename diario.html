@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diario - Bienestar Emocional App</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tu CSS personalizado -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Iconos de Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body>
+
+    <!-- Contenedor principal de la aplicación -->
+    <div id="app" class="d-flex flex-column min-vh-100">
+
+        <!-- Contenido principal -->
+        <main class="container-fluid flex-grow-1 p-0 pb-5">
+            <div id="content-area">
+                 <div class="px-3 pt-3">
+                    <h4 class="mb-1">Mi Diario Emocional</h4>
+                    <p class="text-muted mb-4">Registra tu estado de ánimo y reflexiona sobre tu día</p>
+
+                    <!-- Carrusel de imágenes -->
+                    <div id="diary-carousel" class="carousel slide mb-4" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="img/ayuda.jpg" class="d-block w-100 rounded-3" alt="Ayuda" style="max-height: 200px; object-fit: cover;">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="img/confianza.jpg" class="d-block w-100 rounded-3" alt="Confianza" style="max-height: 200px; object-fit: cover;">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="img/sabiduria.jpg" class="d-block w-100 rounded-3" alt="Sabiduría" style="max-height: 200px; object-fit: cover;">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="img/sentimientos.jpg" class="d-block w-100 rounded-3" alt="Sentimientos" style="max-height: 200px; object-fit: cover;">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="img/sentirse seguro con unos mismo.jpg" class="d-block w-100 rounded-3" alt="Sentirse seguro con uno mismo" style="max-height: 200px; object-fit: cover;">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#diary-carousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#diary-carousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+
+                    <div class="card p-4 mb-4">
+                        <p class="mb-3"><i class="bi bi-heart-fill me-2" style="color: #e24e42;"></i>¿Cómo te sientes hoy?</p>
+                        <div class="d-flex justify-content-around mb-4" id="mood-selector">
+                            <div class="text-center mood-icon" data-mood="muy-mal"><i class="bi bi-emoji-frown-fill text-danger"></i><small class="d-block">Muy mal</small></div>
+                            <div class="text-center mood-icon" data-mood="mal"><i class="bi bi-emoji-expressionless-fill text-warning"></i><small class="d-block">Mal</small></div>
+                            <div class="text-center mood-icon" data-mood="regular"><i class="bi bi-emoji-neutral-fill text-info"></i><small class="d-block">Regular</small></div>
+                            <div class="text-center mood-icon" data-mood="bien"><i class="bi bi-emoji-smile-fill text-success"></i><small class="d-block">Bien</small></div>
+                            <div class="text-center mood-icon" data-mood="excelente"><i class="bi bi-emoji-laughing-fill text-primary"></i><small class="d-block">Excelente</small></div>
+                        </div>
+
+                        <p class="mb-3"><i class="bi bi-journal-check me-2" style="color: #6a0dad;"></i>¿Qué hiciste hoy?</p>
+                        <div class="d-flex flex-wrap mb-4" id="activity-selector">
+                            <span class="activity-tag" data-activity="trabajo">trabajo</span>
+                            <span class="activity-tag" data-activity="estudio">estudio</span>
+                            <span class="activity-tag" data-activity="ejercicio">ejercicio</span>
+                            <span class="activity-tag" data-activity="amigos">amigos</span>
+                            <span class="activity-tag" data-activity="familia">familia</span>
+                            <span class="activity-tag" data-activity="presentacion">presentación</span>
+                            <span class="activity-tag" data-activity="examen">examen</span>
+                            <span class="activity-tag" data-activity="relajacion">relajación</span>
+                            <span class="activity-tag" data-activity="musica">música</span>
+                            <span class="activity-tag" data-activity="lectura">lectura</span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="reflection-text" class="form-label"><i class="bi bi-chat-left-text me-2" style="color: #20c997;"></i>Reflexión del día (opcional)</label>
+                            <textarea class="form-control" id="reflection-text" rows="3" placeholder="¿Cómo fue tu día? ¿Qué te hizo sentir así? ¿Qué aprendiste?"></textarea>
+                        </div>
+
+                        <button class="btn btn-secondary btn-lg w-100" id="save-diary-entry">Guardar entrada</button>
+                    </div>
+
+                    <h5 class="mb-3">Entradas anteriores</h5>
+                    <div id="previous-entries">
+                        <!-- Ejemplo de entrada anterior -->
+                        <div class="diary-entry-card d-flex align-items-start">
+                            <div class="mood-indicator me-3"><i class="bi bi-emoji-smile-fill text-success"></i></div>
+                            <div>
+                                <p class="mb-1 small text-muted">jueves, 9 de enero de 2025</p>
+                                <div>
+                                    <span class="activity-tag bg-primary text-white">trabajo</span>
+                                    <span class="activity-tag bg-success text-white">ejercicio</span>
+                                </div>
+                                <p class="mb-0 mt-2">Fue un buen día. Logré terminar mis tareas y me sentí productiva.</p>
+                            </div>
+                        </div>
+                        <div class="diary-entry-card d-flex align-items-start">
+                            <div class="mood-indicator me-3"><i class="bi bi-emoji-expressionless-fill text-warning"></i></div>
+                            <div>
+                                <p class="mb-1 small text-muted">miércoles, 8 de enero de 2025</p>
+                                <div>
+                                    <span class="activity-tag bg-primary text-white">trabajo</span>
+                                    <span class="activity-tag bg-info text-white">presentación</span>
+                                </div>
+                                <p class="mb-0 mt-2">Me sentí un poco ansiosa antes de la presentación, pero salió bien.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card p-3 bg-success-subtle rounded-4 border-success border-start-0 border-end-0 border-top-0 border-bottom-0 mb-4">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p class="mb-1 text-success"><i class="bi bi-lightbulb-fill me-2"></i><strong>Beneficios del diario emocional</strong></p>
+                                <ul class="list-unstyled mb-0 small text-dark">
+                                    <li>• Te ayuda a identificar patrones en tus emociones</li>
+                                    <li>• Mejora tu autoconocimiento</li>
+                                    <li>• Reduce el estrés al expresar tus sentimientos</li>
+                                    <li>• Te permite celebrar los momentos positivos</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6 text-center">
+                                <img src="img/corazon en mente.jpg" alt="Corazón en mente" class="img-fluid rounded-3" style="max-height: 150px;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+
+        <!-- Barra de Navegación Inferior (fija) -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-bottom shadow-lg border-top">
+            <div class="container-fluid justify-content-around">
+                <a class="nav-link text-center" href="index.html">
+                    <i class="bi bi-heart-fill d-block fs-5"></i>
+                    <small>Inicio</small>
+                </a>
+                <a class="nav-link text-center" href="respirar.html">
+                    <i class="bi bi-wind d-block fs-5"></i>
+                    <small>Respirar</small>
+                </a>
+                <a class="nav-link text-center active" href="diario.html">
+                    <i class="bi bi-book-half d-block fs-5"></i>
+                    <small>Diario</small>
+                </a>
+                <a class="nav-link text-center" href="recursos.html">
+                    <i class="bi bi-journal-bookmark d-block fs-5"></i>
+                    <small>Recursos</small>
+                </a>
+                <a class="nav-link text-center" href="contacto.html">
+                    <i class="bi bi-telephone d-block fs-5"></i>
+                    <small>Contacto</small>
+                </a>
+            </div>
+        </nav>
+
+    </div>
+
+    <!-- Bootstrap JS (bundle incluye Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Tu JavaScript personalizado -->
+    <script src="script.js"></script>
+</body>
+</html>

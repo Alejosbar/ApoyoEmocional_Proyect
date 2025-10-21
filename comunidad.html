@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunidad - Bienestar Emocional App</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tu CSS personalizado -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Iconos de Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body>
+
+    <!-- Contenedor principal de la aplicación -->
+    <div id="app" class="d-flex flex-column min-vh-100">
+
+        <!-- Contenido principal -->
+        <main class="container-fluid flex-grow-1 p-0 pb-5">
+            <div id="content-area">
+                <div class="px-3 pt-3">
+                    <h4 class="mb-1">Comunidad de Apoyo</h4>
+                    <p class="text-muted mb-4">Un espacio seguro para compartir experiencias y apoyarnos mutuamente</p>
+
+                    <div class="card community-rules-card mb-4">
+                        <p class="mb-1 text-warning"><i class="bi bi-shield-fill-check me-2"></i><strong>Normas de la comunidad</strong></p>
+                        <ul class="list-unstyled mb-0 small text-dark">
+                            <li>• Mantén el anonimato y respeta la privacidad</li>
+                            <li>• Sé empático y respetuoso con todos</li>
+                            <li>• No compartas información personal sensible</li>
+                            <li>• Enfócate en el apoyo y la comprensión mutua</li>
+                        </ul>
+                    </div>
+
+                    <div class="card p-4 mb-4">
+                        <p class="mb-3"><i class="bi bi-chat-left-dots me-2" style="color: #6a0dad;"></i>Comparte tu experiencia</p>
+                        <div class="mb-3">
+                            <label for="post-category" class="form-label small text-muted">Categoría</label>
+                            <div class="d-flex flex-wrap mb-2">
+                                <button class="btn btn-dark btn-sm post-category-button active" data-category="General">General</button>
+                                <button class="btn btn-outline-secondary btn-sm post-category-button" data-category="Logros">Logros</button>
+                                <button class="btn btn-outline-secondary btn-sm post-category-button" data-category="Estudios">Estudios</button>
+                                <button class="btn btn-outline-secondary btn-sm post-category-button" data-category="Mindfulness">Mindfulness</button>
+                                <button class="btn btn-outline-secondary btn-sm post-category-button" data-category="Apoyo">Apoyo</button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" id="community-post-text" rows="4" placeholder="Comparte tu experiencia, pregunta o reflexión... Recuerda mantener el anonimato y ser respetuoso."></textarea>
+                        </div>
+                        <button class="btn btn-primary btn-lg w-100"><i class="bi bi-send-fill me-2"></i>Publicar</button>
+                    </div>
+
+                    <div class="row row-cols-2 g-3 px-3 mb-4">
+                        <div class="col">
+                            <div class="community-stats-card">
+                                <i class="bi bi-people-fill"></i>
+                                <h4 class="mb-0">1,247</h4>
+                                <small class="text-muted">Miembros activos</small>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="community-stats-card">
+                                <i class="bi bi-chat-text-fill"></i>
+                                <h4 class="mb-0">3,892</h4>
+                                <small class="text-muted">Mensajes de apoyo</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h5 class="mb-3">Publicaciones recientes</h5>
+                    <div id="recent-posts">
+                        <!-- Ejemplo de publicación -->
+                        <div class="post-card mb-3">
+                            <div class="d-flex align-items-center mb-2">
+                                <div class="avatar bg-primary-subtle text-primary"><i class="bi bi-person-fill"></i></div>
+                                <div>
+                                    <h6 class="mb-0">Maria23 <span class="post-category-tag bg-primary text-white">Logros</span></h6>
+                                    <small class="text-muted">hace 2 horas</small>
+                                </div>
+                            </div>
+                            <p class="mb-2">Hoy tuve mi primera presentación en el trabajo y aunque estaba súper nerviosa, las técnicas de respiración que aprendí aquí me ayudaron mucho. ¡Gracias a todos por el apoyo! 💪</p>
+                            <div class="d-flex justify-content-between align-items-center small text-muted">
+                                <span><i class="bi bi-heart me-1"></i>12</span>
+                                <span><i class="bi bi-chat me-1"></i>3</span>
+                            </div>
+                        </div>
+                        <div class="post-card mb-3">
+                            <div class="d-flex align-items-center mb-2">
+                                <div class="avatar bg-success-subtle text-success"><i class="bi bi-person-fill"></i></div>
+                                <div>
+                                    <h6 class="mb-0">Alex_estudia <span class="post-category-tag bg-success text-white">Estudios</span></h6>
+                                    <small class="text-muted">hace 4 horas</small>
+                                </div>
+                            </div>
+                            <p class="mb-2">¿Alguien más se siente abrumado con los exámenes finales? Necesito consejos para manejar la ansiedad de estudio. He estado usando la técnica Pomodoro pero aún me cuesta concentrarme.</p>
+                            <div class="d-flex justify-content-between align-items-center small text-muted">
+                                <span><i class="bi bi-heart me-1"></i>8</span>
+                                <span><i class="bi bi-chat me-1"></i>5</span>
+                            </div>
+                        </div>
+                        <div class="post-card mb-3">
+                            <div class="d-flex align-items-center mb-2">
+                                <div class="avatar bg-info-subtle text-info"><i class="bi bi-person-fill"></i></div>
+                                <div>
+                                    <h6 class="mb-0">Luna_t <span class="post-category-tag bg-info text-white">Mindfulness</span></h6>
+                                    <small class="text-muted">hace 1 día</small>
+                                </div>
+                            </div>
+                            <p class="mb-2">Quería compartir que llevo 30 días seguidos haciendo meditación matutina. Al principio era difícil, pero ahora es parte de mi rutina y me siento mucho más en paz. ¡Si yo pude, tú también puedes! 🙏</p>
+                            <div class="d-flex justify-content-between align-items-center small text-muted">
+                                <span><i class="bi bi-heart me-1"></i>25</span>
+                                <span><i class="bi bi-chat me-1"></i>7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+
+        <!-- Barra de Navegación Inferior (fija) -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-bottom shadow-lg border-top">
+            <div class="container-fluid justify-content-around">
+                <a class="nav-link text-center" href="index.html">
+                    <i class="bi bi-heart-fill d-block fs-5"></i>
+                    <small>Inicio</small>
+                </a>
+                <a class="nav-link text-center" href="respirar.html">
+                    <i class="bi bi-wind d-block fs-5"></i>
+                    <small>Respirar</small>
+                </a>
+                <a class="nav-link text-center" href="diario.html">
+                    <i class="bi bi-book-half d-block fs-5"></i>
+                    <small>Diario</small>
+                </a>
+                <a class="nav-link text-center" href="recursos.html">
+                    <i class="bi bi-journal-bookmark d-block fs-5"></i>
+                    <small>Recursos</small>
+                </a>
+                <a class="nav-link text-center" href="contacto.html">
+                    <i class="bi bi-telephone d-block fs-5"></i>
+                    <small>Contacto</small>
+                </a>
+            </div>
+        </nav>
+
+    </div>
+
+    <!-- Bootstrap JS (bundle incluye Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Tu JavaScript personalizado -->
+    <script src="script.js"></script>
+</body>
+</html>

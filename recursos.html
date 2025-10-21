@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recursos - Bienestar Emocional App</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tu CSS personalizado -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Iconos de Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body>
+
+    <!-- Contenedor principal de la aplicación -->
+    <div id="app" class="d-flex flex-column min-vh-100">
+
+        <!-- Contenido principal -->
+        <main class="container-fluid flex-grow-1 p-0 pb-5">
+            <div id="content-area">
+                <div class="px-3 pt-3">
+                    <h4 class="mb-1">Biblioteca de Recursos</h4>
+                    <p class="text-muted mb-4">Artículos, audios y videos para tu bienestar mental</p>
+
+                    <div class="input-group mb-3">
+                        <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control border-start-0" placeholder="Buscar recursos...">
+                    </div>
+
+                    <div class="d-flex flex-wrap mb-4" id="resource-filters">
+                        <button class="btn btn-dark resource-filter-button active">Todos</button>
+                        <button class="btn btn-outline-secondary resource-filter-button">Ansiedad</button>
+                        <button class="btn btn-outline-secondary resource-filter-button">Mindfulness</button>
+                        <button class="btn btn-outline-secondary resource-filter-button">Habla Pública</button>
+                        <button class="btn btn-outline-secondary resource-filter-button">Estrés</button>
+                        <button class="btn btn-outline-secondary resource-filter-button">Relajación</button>
+                    </div>
+
+                    <div id="resource-list">
+                        <a href="tecnicas-respiracion-ansiedad.html" class="resource-card mb-3 text-decoration-none" data-category="Ansiedad">
+                            <div class="icon-wrapper book"><i class="bi bi-book"></i></div>
+                            <div>
+                                <h6 class="mb-1">Técnicas de respiración para la ansiedad</h6>
+                                <p class="small text-muted mb-1">Aprende métodos efectivos para calmar tu mente y cuerpo cuando sientes ansiedad.</p>
+                                <small class="badge bg-light text-dark me-2">Ansiedad</small>
+                                <small class="text-muted"><i class="bi bi-clock me-1"></i>5 min</small>
+                                <span class="text-warning small float-end"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></span>
+                            </div>
+                        </a>
+                        <a href="meditacion-guiada-principiantes.html" class="resource-card mb-3 text-decoration-none" data-category="Mindfulness">
+                            <div class="icon-wrapper audio"><i class="bi bi-headphones"></i></div>
+                            <div>
+                                <h6 class="mb-1">Meditación guiada para principiantes</h6>
+                                <p class="small text-muted mb-1">Una sesión de 10 minutos para introducirte al mundo de la meditación y mindfulness.</p>
+                                <small class="badge bg-light text-dark me-2">Mindfulness</small>
+                                <small class="text-muted"><i class="bi bi-clock me-1"></i>10 min</small>
+                                <span class="text-warning small float-end"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></span>
+                            </div>
+                        </a>
+                        <a href="como-prepararse-hablar-publico.html" class="resource-card mb-3 text-decoration-none" data-category="Habla Pública">
+                            <div class="icon-wrapper video"><i class="bi bi-camera-video"></i></div>
+                            <div>
+                                <h6 class="mb-1">Cómo prepararse para hablar en público</h6>
+                                <p class="small text-muted mb-1">Estrategias prácticas para superar el miedo a las presentaciones y discursos.</p>
+                                <small class="badge bg-light text-dark me-2">Habla Pública</small>
+                                <small class="text-muted"><i class="bi bi-clock me-1"></i>15 min</small>
+                                <span class="text-warning small float-end"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></span>
+                            </div>
+                        </a>
+                        <a href="manejo-estres-academico.html" class="resource-card mb-3 text-decoration-none" data-category="Estrés">
+                            <div class="icon-wrapper book"><i class="bi bi-book"></i></div>
+                            <div>
+                                <h6 class="mb-1">Manejo del estrés académico</h6>
+                                <p class="small text-muted mb-1">Consejos para estudiantes sobre cómo lidiar con la presión de los estudios.</p>
+                                <small class="badge bg-light text-dark me-2">Estrés</small>
+                                <small class="text-muted"><i class="bi bi-clock me-1"></i>7 min</small>
+                                <span class="text-warning small float-end"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i><i class="bi bi-star"></i></span>
+                            </div>
+                        </a>
+                        <a href="relajacion-muscular-progresiva.html" class="resource-card mb-3 text-decoration-none" data-category="Relajación">
+                            <div class="icon-wrapper audio"><i class="bi bi-headphones"></i></div>
+                            <div>
+                                <h6 class="mb-1">Relajación muscular progresiva</h6>
+                                <p class="small text-muted mb-1">Audio guía para relajar todo tu cuerpo y liberar la tensión acumulada.</p>
+                                <small class="badge bg-light text-dark me-2">Relajación</small>
+                                <small class="text-muted"><i class="bi bi-clock me-1"></i>20 min</small>
+                                <span class="text-warning small float-end"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="card p-3 bg-info-subtle rounded-4 border-info border-start-0 border-end-0 border-top-0 border-bottom-0 mb-4">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p class="mb-1 text-info"><i class="bi bi-lightbulb-fill me-2"></i><strong>Cómo aprovechar mejor los recursos</strong></p>
+                                <ul class="list-unstyled mb-0 small text-dark">
+                                    <li>• Dedica tiempo regular para explorar nuevo contenido</li>
+                                    <li>• Practica las técnicas que aprendas consistentemente</li>
+                                    <li>• Toma notas sobre lo que más te ayuda</li>
+                                    <li>• Comparte recursos útiles con amigos o familiares</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6 text-center">
+                                <img src="img/apoyo.jpg" alt="Apoyo" class="img-fluid rounded-3" style="max-height: 150px;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+
+        <!-- Barra de Navegación Inferior (fija) -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-bottom shadow-lg border-top">
+            <div class="container-fluid justify-content-around">
+                <a class="nav-link text-center" href="index.html">
+                    <i class="bi bi-heart-fill d-block fs-5"></i>
+                    <small>Inicio</small>
+                </a>
+                <a class="nav-link text-center" href="respirar.html">
+                    <i class="bi bi-wind d-block fs-5"></i>
+                    <small>Respirar</small>
+                </a>
+                <a class="nav-link text-center" href="diario.html">
+                    <i class="bi bi-book-half d-block fs-5"></i>
+                    <small>Diario</small>
+                </a>
+                <a class="nav-link text-center active" href="recursos.html">
+                    <i class="bi bi-journal-bookmark d-block fs-5"></i>
+                    <small>Recursos</small>
+                </a>
+                <a class="nav-link text-center" href="contacto.html">
+                    <i class="bi bi-telephone d-block fs-5"></i>
+                    <small>Contacto</small>
+                </a>
+            </div>
+        </nav>
+
+    </div>
+
+    <!-- Bootstrap JS (bundle incluye Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Tu JavaScript personalizado -->
+    <script src="script.js"></script>
+</body>
+</html>
